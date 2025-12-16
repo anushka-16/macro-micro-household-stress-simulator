@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>अर्थकाल</title>
+  <link rel="stylesheet" href="static/css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body class="homepage-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar homepage-nav">
+    <div class="nav-logo">अर्थकाल</div>
+    <div class="nav-links">
+      <a href="{{ url_for('contact') }}">Contact US</a>
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('signup') }}">Signup</a>
+      <a href="{{ url_for('home') }}" class="btn-primary-sm">Home</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="landing-hero">
+    <div class="landing-overlay"></div>
+
+    <div class="landing-content">
+      <h1>Plan Your Entire Financial Life With Confidence</h1>
+      <p>
+        Our advanced Macro–Micro Household Simulator analyses your income, 
+        assets, loans, and insurance across economic scenarios to build a 
+        personalised lifetime plan for wealth, stability and retirement.
+      </p>
+
+      <div class="hero-cta-buttons">
+        <a href="{{ url_for('index') }}" class="btn-primary-lg">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn-secondary-lg">Login</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US SECTION -->
+  <section class="why-us-section">
+    <h2>Why Choose Our Planner?</h2>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <h3>Scenario-Based Planning</h3>
+        <p>We run baseline, mild and severe macroeconomic shocks to analyse the resilience of your finances.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Retirement Forecast</h3>
+        <p>Get a long-term projection of your wealth and estimate a safe retirement age based on your inputs.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Risk & Liquidity Analysis</h3>
+        <p>Understand your burden ratio, liquidity runway, debt sustainability and emergency readiness.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Investment Strategy</h3>
+        <p>Receive a personalised allocation across Equity, Debt and Gold aligned to your risk profile.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Insurance Adequacy</h3>
+        <p>Know how much Life & Health insurance you need for your household’s safety.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Lifetime Roadmap</h3>
+        <p>A complete plan that evolves with you — updated as your life, family and finances change.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Goal-Based Tracking</h3>
+        <p>Track progress towards goals like home purchase, child's education, or early retirement.</p>
+      </div>
+
+  <!-- NEW CARD 2 -->
+      <div class="why-card">
+        <h3>Smart Alerts</h3>
+        <p>Receive timely notifications for financial risks, opportunities and important milestones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- READY TO START -->
+  <section class="cta-section">
+    <h2>Ready To Build Your Future?</h2>
+    <p>Create your profile in 2 minutes and get a personalised financial plan instantly.</p>
+    <a href="{{ url_for('index') }}" class="btn-primary-lg">Start Your Journey</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 अर्थकाल · Macro–Micro Household Planner</p>
+  </footer>
+
+</body>
+</html>

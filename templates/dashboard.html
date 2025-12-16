@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Financial Dashboard</title>
+  <link rel="stylesheet" href="static/css/styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Chart.js for scenario projections -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar dashboard-nav">
+    <div class="nav-logo">Macro–Micro Planner</div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('index') }}">New Plan</a>
+      <a href="{{ url_for('logout') }}" id="logout-btn">Logout</a>
+    </div>
+  </nav>
+
+  <main class="dashboard-main">
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <div>
+        <h1>Your Personalised Financial Dashboard</h1>
+        <p class="dashboard-subtitle">
+          Generated using our Macro–Micro Household Simulator for Indian families.
+        </p>
+      </div>
+    </header>
+
+    <!-- TOP SUMMARY GRID -->
+    <section class="dashboard-top-grid">
+      <div class="dash-panel">
+        <h2>Snapshot</h2>
+        <div class="dashboard-cards">
+          <div class="dash-card">
+            <h3>Summary</h3>
+            <ul id="summary-list"></ul>
+          </div>
+
+          <div class="dash-card">
+            <h3>Asset Allocation</h3>
+            <ul id="allocation-list"></ul>
+          </div>
+
+          <div class="dash-card">
+            <h3>Risk & Liquidity</h3>
+            <ul id="risk-list"></ul>
+          </div>
+
+          <div class="dash-card">
+            <h3>Recommendations</h3>
+            <ul id="recommendations-list"></ul>
+          </div>
+        </div>
+      </div>
+
+            <div class="dash-panel dash-panel-right">
+              <h2>Suggested Monthly Investment Plan</h2>
+              <p class="section-subtitle">
+                Based on your surplus, risk profile and recommended allocation.
+              </p>
+              <ul id="investment-plan-list" class="investment-plan-list"></ul>
+
+              <!-- NEW: Protection adequacy meters -->
+              <div class="protection-meters">
+                <h3>Protection Check</h3>
+
+                <div class="meter-row">
+                  <div class="meter-heading">Life Cover Adequacy</div>
+                  <div class="meter-track">
+                    <div id="life-meter-fill" class="meter-fill"></div>
+                  </div>
+                  <div id="life-meter-text" class="meter-text"></div>
+                </div>
+
+                <div class="meter-row">
+                  <div class="meter-heading">Health Cover Adequacy</div>
+                  <div class="meter-track">
+                    <div id="health-meter-fill" class="meter-fill"></div>
+                  </div>
+                  <div id="health-meter-text" class="meter-text"></div>
+                </div>
+              </div>
+          </div>
+    </section>
+
+    <!-- VISUALS + INSIGHTS -->
+    <section class="dashboard-visuals-grid">
+      <!-- LEFT: MAIN SCENARIO CHART -->
+      <div class="dash-panel">
+        <div class="visuals-header">
+          <div>
+            <h2>Scenario Projections</h2>
+            <p class="section-subtitle">
+              Net worth / savings / liquidity under Baseline, Mild-stress, Severe-stress and Custom scenarios.
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls: horizon + metric -->
+        <div class="scenario-controls">
+          <div class="horizon-buttons">
+            <button class="horizon-btn active" data-horizon="6">6 months</button>
+            <button class="horizon-btn" data-horizon="24">2 years</button>
+            <button class="horizon-btn" data-horizon="60">5 years</button>
+            <button class="horizon-btn" data-horizon="120">10 years</button>
+            <button class="horizon-btn" data-horizon="retirement">To retirement</button>
+          </div>
+
+          <div class="metric-select">
+            <label for="metric-select">Metric:</label>
+            <select id="metric-select">
+              <option value="net_assets">Net Worth</option>
+              <option value="bank_savings">Bank Savings</option>
+              <option value="liquidity_runway">Liquidity Runway (months)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="scenarioChart" class="chart-large"></canvas>
+        </div>
+
+        <p id="scenario-footnote" class="scenario-footnote">
+          Note: Projections use Monte-Carlo simulations of income, inflation, interest rates and market returns.
+        </p>
+
+        <div id="chart-insights" class="chart-insights">
+          Click on any data point in the chart to see a simple interpretation here.
+        </div>
+
+        <!-- NEW: Scenario snapshot summary under the Monte Carlo chart -->
+        <div class="scenario-summary">
+          <h3>Scenario snapshot at selected horizon</h3>
+          <p class="mini-note">
+            This compares the chosen metric (Net Worth, Savings or Liquidity Runway) across all scenarios at the current horizon.
+          </p>
+          <canvas id="scenarioSnapshotChart" class="chart-small"></canvas>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: ADDITIONAL GRAPHS -->
+      <div class="dash-panel side-graphs-panel">
+        <h2>Today’s Position</h2>
+
+        <div class="side-chart-block">
+          <h3>Asset Mix</h3>
+          <canvas id="allocationChart"></canvas>
+          <p class="mini-note">
+            Based on your recommended equity / debt / gold / cash allocation.
+          </p>
+        </div>
+
+        <div class="side-chart-block">
+          <h3>Monthly Cash Flow</h3>
+          <canvas id="cashflowChart"></canvas>
+          <p class="mini-note">
+            Quick view of income, expenses, EMIs and surplus (₹ per month).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <section class="chatbot-section dash-panel">
+      <h2>Ask the Planner Bot</h2>
+      <p class="section-subtitle">
+        Type a question like “Can I retire at 55?” or “How much emergency fund do I need?” (dummy bot for now).
+      </p>
+      <div id="chat-box" class="chat-box"></div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Ask any question..." />
+        <button id="chat-send">Send</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="static/js/dashboard.js"></script>
+</body>
+</html>

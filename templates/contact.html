@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us | अर्थकाल</title>
+  <link rel="stylesheet" href="static/css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body class="homepage-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar homepage-nav">
+    <div class="nav-logo">अर्थकाल</div>
+    <div class="nav-links">
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('signup') }}">Signup</a>
+      <a href="{{ url_for('home') }}" class="btn-primary-sm">Home</a>
+    </div>
+  </nav>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-container">
+    <h2>Get in Touch</h2>
+    <p>Have questions? We’d love to hear from you. Fill out the form below:</p>
+
+    <form class="contact-form" action="/contact" method="POST">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+
+      <label>Phone Number</label>
+      <input type="text" name="phone" placeholder="Enter your phone number" required>
+
+      <label>Your Message</label>
+      <textarea name="message" placeholder="Write your message here..." rows="5" required></textarea>
+
+      <button type="submit" class="btn-primary-lg">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 अर्थकाल · Macro–Micro Household Planner</p>
+  </footer>
+
+</body>
+</html>

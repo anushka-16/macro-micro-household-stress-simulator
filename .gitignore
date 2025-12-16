@@ -1,0 +1,52 @@
+# Node
+node_modules/
+server/node_modules
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual env
+.env
+venv/
+.env/
+
+# Data (IMPORTANT)
+data_interim/
+outputs/
+partA/
+partB/
+db/
+
+# Large files
+*.csv
+*.xlsx
+*.pkl
+*.zip
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# MS Office temp files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# Generated / dataset files
+*.jsonl
+synth_partB/
+
+# MS Office temporary files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# Documents / Reports (not uploading to GitHub)
+*.docx
+*.pdf
+*.pptx
